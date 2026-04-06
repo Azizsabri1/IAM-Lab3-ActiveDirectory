@@ -1,0 +1,16 @@
+dc1@dc1:~$ sudo cat /etc/netplan/00-installer-config.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp4-overrides:
+        route-metric: 10
+    ens37:
+      dhcp4: no
+      addresses:
+        - 192.168.10.10/24
+      nameservers:
+        addresses:
+          - 127.0.0.1
